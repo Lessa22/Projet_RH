@@ -8,13 +8,15 @@ $limit = 20;
 $page = isset($_GET['page']) ? (int)$_GET['page'] : 1;
 $offset = ($page - 1) * $limit;
 
-// Recherche
-$search = isset($_GET['search']) ? $_GET['search'] : '';
+// Recherche - CORRECTION ICI
+$search = isset($_GET['search']) ? trim($_GET['search']) : '';
 $where = '';
 $params = [];
 
-if ($search) {
-    $where = "WHERE CONCAT(e.first_name, ' ', e.last_name) LIKE :search 
+if (!empty($search)) {
+    $where = "WHERE e.first_name LIKE :search 
+              OR e.last_name LIKE :search 
+              OR CONCAT(e.first_name, ' ', e.last_name) LIKE :search
               OR e.emp_no LIKE :search";
     $params[':search'] = "%$search%";
 }
@@ -26,7 +28,7 @@ $stmt->execute($params);
 $total = $stmt->fetch()['total'];
 $total_pages = ceil($total / $limit);
 
-// Récupérer les employés avec leurs informations actuelles
+// Récupérer les employés
 $sql = "SELECT 
     e.emp_no,
     e.first_name,
@@ -60,13 +62,28 @@ LIMIT :limit OFFSET :offset";
 
 $stmt = $pdo->prepare($sql);
 foreach ($params as $key => $value) {
-    $stmt->bindValue($key, $value);
+    $stmt->bindValue($key, $value, PDO::PARAM_STR);
 }
 $stmt->bindValue(':limit', $limit, PDO::PARAM_INT);
 $stmt->bindValue(':offset', $offset, PDO::PARAM_INT);
 $stmt->execute();
 $employees = $stmt->fetchAll();
 ?>
+
+<!-- Messages de succès/erreur -->
+<?php if (isset($_GET['success']) && $_GET['success'] == 'deleted'): ?>
+<div class="alert alert-success alert-dismissible fade show animate-item">
+    ✅ L'employé <strong><?= htmlspecialchars($_GET['name'] ?? '') ?></strong> a été supprimé avec succès.
+    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+</div>
+<?php endif; ?>
+
+<?php if (isset($_GET['error'])): ?>
+<div class="alert alert-danger alert-dismissible fade show animate-item">
+    ❌ Erreur : <?= htmlspecialchars($_GET['msg'] ?? 'Une erreur est survenue') ?>
+    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+</div>
+<?php endif; ?>
 
 <div class="row mb-4">
     <div class="col-md-6">
@@ -78,20 +95,27 @@ $employees = $stmt->fetchAll();
 </div>
 
 <!-- Recherche -->
-<div class="card mb-4">
+<div class="card mb-4 animate-item">
     <div class="card-body">
-        <form method="GET" class="row g-3">
+        <form method="GET" action="index.php" class="row g-3">
             <div class="col-md-10">
                 <input type="text" name="search" class="form-control" 
-                       placeholder="Rechercher par nom ou numéro..." 
+                       placeholder="🔍 Rechercher par nom, prénom ou numéro d'employé..." 
                        value="<?= htmlspecialchars($search) ?>">
             </div>
             <div class="col-md-2">
-                <button type="submit" class="btn btn-primary w-100">🔍 Rechercher</button>
+                <button type="submit" class="btn btn-primary w-100">Rechercher</button>
             </div>
+            <?php if (!empty($search)): ?>
+            <div class="col-md-12">
+                <a href="index.php" class="btn btn-secondary btn-sm">✖ Effacer la recherche</a>
+            </div>
+            <?php endif; ?>
         </form>
     </div>
 </div>
+
+
 
 <!-- Résultats -->
 <div class="alert alert-info">

@@ -1,28 +1,33 @@
 /* ========================================
-   VARIABLES ET THÈME
+   VARIABLES - THÈME GRIS ÉLÉGANT
    ======================================== */
 :root {
-    --primary-color: #6366f1;
-    --secondary-color: #8b5cf6;
-    --success-color: #10b981;
-    --danger-color: #ef4444;
-    --warning-color: #f59e0b;
-    --info-color: #06b6d4;
-    --dark-color: #1e293b;
-    --light-color: #f8fafc;
+    --primary-color: #4a5568;
+    --secondary-color: #718096;
+    --success-color: #48bb78;
+    --danger-color: #f56565;
+    --warning-color: #ed8936;
+    --info-color: #4299e1;
+    --dark-color: #1a202c;
+    --light-color: #f7fafc;
+    
     --gradient-primary: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-    --gradient-success: linear-gradient(135deg, #10b981 0%, #059669 100%);
-    --gradient-warning: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
-    --gradient-danger: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
-    --gradient-info: linear-gradient(135deg, #06b6d4 0%, #0891b2 100%);
-    --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.05);
-    --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.07);
-    --shadow-lg: 0 10px 15px rgba(0, 0, 0, 0.1);
+    --gradient-gray: linear-gradient(135deg, #667788 0%, #3a4555 100%);
+    --gradient-light-gray: linear-gradient(135deg, #e2e8f0 0%, #cbd5e0 100%);
+    --gradient-dark-gray: linear-gradient(135deg, #4a5568 0%, #2d3748 100%);
+    --gradient-success: linear-gradient(135deg, #48bb78 0%, #38a169 100%);
+    --gradient-warning: linear-gradient(135deg, #ed8936 0%, #dd6b20 100%);
+    --gradient-danger: linear-gradient(135deg, #f56565 0%, #e53e3e 100%);
+    --gradient-info: linear-gradient(135deg, #4299e1 0%, #3182ce 100%);
+    
+    --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.08);
+    --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.1);
+    --shadow-lg: 0 10px 15px rgba(0, 0, 0, 0.12);
     --shadow-xl: 0 20px 25px rgba(0, 0, 0, 0.15);
 }
 
 /* ========================================
-   ANIMATIONS GLOBALES
+   ANIMATIONS
    ======================================== */
 @keyframes fadeIn {
     from {
@@ -95,7 +100,7 @@
 
 body {
     font-family: 'Inter', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    background: linear-gradient(135deg, #667788 0%, #3a4555 100%);
     background-attachment: fixed;
     min-height: 100vh;
     color: var(--dark-color);
@@ -111,9 +116,9 @@ body::before {
     width: 100%;
     height: 100%;
     background: 
-        radial-gradient(circle at 20% 50%, rgba(120, 119, 198, 0.3), transparent 50%),
-        radial-gradient(circle at 80% 80%, rgba(138, 92, 246, 0.3), transparent 50%),
-        radial-gradient(circle at 40% 20%, rgba(99, 102, 241, 0.2), transparent 50%);
+        radial-gradient(circle at 20% 50%, rgba(160, 174, 192, 0.2), transparent 50%),
+        radial-gradient(circle at 80% 80%, rgba(113, 128, 150, 0.2), transparent 50%),
+        radial-gradient(circle at 40% 20%, rgba(74, 85, 104, 0.15), transparent 50%);
     z-index: -1;
     animation: pulse 10s ease-in-out infinite;
 }
@@ -123,10 +128,10 @@ body::before {
 }
 
 /* ========================================
-   NAVBAR AMÉLIORÉE
+   NAVBAR
    ======================================== */
 .navbar {
-    background: rgba(255, 255, 255, 0.95) !important;
+    background: rgba(255, 255, 255, 0.98) !important;
     backdrop-filter: blur(10px);
     box-shadow: var(--shadow-lg);
     border-bottom: 3px solid var(--primary-color);
@@ -137,7 +142,7 @@ body::before {
 .navbar-brand {
     font-weight: 800;
     font-size: 1.5rem;
-    background: var(--gradient-primary);
+    background: var(--gradient-dark-gray);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
@@ -164,7 +169,7 @@ body::before {
     left: 50%;
     width: 0;
     height: 3px;
-    background: var(--gradient-primary);
+    background: var(--gradient-gray);
     transition: all 0.3s ease;
     transform: translateX(-50%);
 }
@@ -179,12 +184,12 @@ body::before {
 }
 
 /* ========================================
-   CARDS MODERNES
+   CARDS
    ======================================== */
 .card {
     border: none;
     border-radius: 20px;
-    background: rgba(255, 255, 255, 0.95);
+    background: rgba(255, 255, 255, 0.98);
     backdrop-filter: blur(10px);
     box-shadow: var(--shadow-md);
     transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
@@ -200,7 +205,7 @@ body::before {
     left: 0;
     width: 100%;
     height: 4px;
-    background: var(--gradient-primary);
+    background: var(--gradient-gray);
     transform: scaleX(0);
     transition: transform 0.3s ease;
 }
@@ -215,7 +220,7 @@ body::before {
 }
 
 .card-header {
-    background: var(--gradient-primary);
+    background: var(--gradient-dark-gray);
     color: white;
     border: none;
     padding: 1.5rem;
@@ -228,29 +233,14 @@ body::before {
     padding: 2rem;
 }
 
-/* Cards colorées spécifiques */
-.card-primary {
-    border-top: 4px solid var(--primary-color);
-}
-
-.card-success {
-    border-top: 4px solid var(--success-color);
-}
-
-.card-warning {
-    border-top: 4px solid var(--warning-color);
-}
-
-.card-danger {
-    border-top: 4px solid var(--danger-color);
-}
-
-.card-info {
-    border-top: 4px solid var(--info-color);
-}
+.card-primary::before { background: var(--gradient-dark-gray); }
+.card-success::before { background: var(--gradient-success); }
+.card-warning::before { background: var(--gradient-warning); }
+.card-danger::before { background: var(--gradient-danger); }
+.card-info::before { background: var(--gradient-info); }
 
 /* ========================================
-   BOUTONS MODERNES
+   BOUTONS
    ======================================== */
 .btn {
     border: none;
@@ -294,7 +284,7 @@ body::before {
 }
 
 .btn-primary {
-    background: var(--gradient-primary);
+    background: var(--gradient-dark-gray);
     color: white;
 }
 
@@ -319,12 +309,12 @@ body::before {
 }
 
 .btn-secondary {
-    background: linear-gradient(135deg, #64748b 0%, #475569 100%);
-    color: white;
+    background: var(--gradient-light-gray);
+    color: var(--dark-color);
 }
 
 /* ========================================
-   TABLEAUX MODERNES
+   TABLEAUX
    ======================================== */
 .table-responsive {
     border-radius: 15px;
@@ -338,7 +328,7 @@ body::before {
 }
 
 .table thead {
-    background: var(--gradient-primary);
+    background: var(--gradient-dark-gray);
     color: white;
 }
 
@@ -357,7 +347,7 @@ body::before {
 }
 
 .table tbody tr:hover {
-    background: linear-gradient(90deg, rgba(99, 102, 241, 0.05) 0%, rgba(139, 92, 246, 0.05) 100%);
+    background: linear-gradient(90deg, rgba(102, 119, 136, 0.05) 0%, rgba(113, 128, 150, 0.05) 100%);
     transform: scale(1.01);
     box-shadow: var(--shadow-sm);
 }
@@ -369,7 +359,7 @@ body::before {
 }
 
 /* ========================================
-   ALERTES MODERNES
+   ALERTES
    ======================================== */
 .alert {
     border: none;
@@ -393,9 +383,9 @@ body::before {
 }
 
 .alert-success {
-    background: linear-gradient(135deg, rgba(16, 185, 129, 0.1) 0%, rgba(5, 150, 105, 0.1) 100%);
+    background: linear-gradient(135deg, rgba(72, 187, 120, 0.1) 0%, rgba(56, 161, 105, 0.1) 100%);
     border-left-color: var(--success-color);
-    color: var(--success-color);
+    color: #22543d;
 }
 
 .alert-success::before {
@@ -403,9 +393,9 @@ body::before {
 }
 
 .alert-danger {
-    background: linear-gradient(135deg, rgba(239, 68, 68, 0.1) 0%, rgba(220, 38, 38, 0.1) 100%);
+    background: linear-gradient(135deg, rgba(245, 101, 101, 0.1) 0%, rgba(229, 62, 62, 0.1) 100%);
     border-left-color: var(--danger-color);
-    color: var(--danger-color);
+    color: #742a2a;
 }
 
 .alert-danger::before {
@@ -413,9 +403,9 @@ body::before {
 }
 
 .alert-info {
-    background: linear-gradient(135deg, rgba(6, 182, 212, 0.1) 0%, rgba(8, 145, 178, 0.1) 100%);
+    background: linear-gradient(135deg, rgba(66, 153, 225, 0.1) 0%, rgba(49, 130, 206, 0.1) 100%);
     border-left-color: var(--info-color);
-    color: var(--info-color);
+    color: #2c5282;
 }
 
 .alert-info::before {
@@ -423,9 +413,9 @@ body::before {
 }
 
 .alert-warning {
-    background: linear-gradient(135deg, rgba(245, 158, 11, 0.1) 0%, rgba(217, 119, 6, 0.1) 100%);
+    background: linear-gradient(135deg, rgba(237, 137, 54, 0.1) 0%, rgba(221, 107, 32, 0.1) 100%);
     border-left-color: var(--warning-color);
-    color: var(--warning-color);
+    color: #7c2d12;
 }
 
 .alert-warning::before {
@@ -433,7 +423,7 @@ body::before {
 }
 
 /* ========================================
-   STATISTIQUES - CARDS SPÉCIALES
+   STAT CARDS
    ======================================== */
 .stat-card {
     background: white;
@@ -458,8 +448,8 @@ body::before {
     right: 0;
     width: 100px;
     height: 100px;
-    background: var(--gradient-primary);
-    opacity: 0.1;
+    background: var(--gradient-light-gray);
+    opacity: 0.3;
     border-radius: 0 20px 0 100%;
     transition: all 0.4s ease;
 }
@@ -472,7 +462,7 @@ body::before {
 .stat-card:hover::before {
     width: 150px;
     height: 150px;
-    opacity: 0.2;
+    opacity: 0.4;
 }
 
 .stat-icon {
@@ -488,7 +478,7 @@ body::before {
 }
 
 .stat-icon.primary {
-    background: var(--gradient-primary);
+    background: var(--gradient-dark-gray);
     color: white;
 }
 
@@ -515,7 +505,7 @@ body::before {
 .stat-number {
     font-size: 2.5rem;
     font-weight: 800;
-    background: var(--gradient-primary);
+    background: var(--gradient-dark-gray);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
@@ -523,7 +513,7 @@ body::before {
 }
 
 .stat-label {
-    color: #64748b;
+    color: #718096;
     font-size: 0.95rem;
     font-weight: 600;
     text-transform: uppercase;
@@ -531,7 +521,7 @@ body::before {
 }
 
 /* ========================================
-   FORMULAIRES MODERNES
+   FORMULAIRES
    ======================================== */
 .form-control, .form-select {
     border: 2px solid #e2e8f0;
@@ -543,7 +533,7 @@ body::before {
 
 .form-control:focus, .form-select:focus {
     border-color: var(--primary-color);
-    box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.1);
+    box-shadow: 0 0 0 4px rgba(74, 85, 104, 0.1);
     transform: translateY(-2px);
 }
 
@@ -555,7 +545,7 @@ body::before {
 }
 
 /* ========================================
-   PAGINATION MODERNE
+   PAGINATION
    ======================================== */
 .pagination {
     gap: 5px;
@@ -574,21 +564,21 @@ body::before {
 }
 
 .page-item.active .page-link {
-    background: var(--gradient-primary);
+    background: var(--gradient-dark-gray);
     color: white;
     box-shadow: var(--shadow-md);
     transform: scale(1.1);
 }
 
 .page-item .page-link:hover {
-    background: var(--gradient-primary);
+    background: var(--gradient-gray);
     color: white;
     transform: translateY(-3px);
     box-shadow: var(--shadow-lg);
 }
 
 /* ========================================
-   BADGES MODERNES
+   BADGES
    ======================================== */
 .badge {
     padding: 8px 15px;
@@ -599,7 +589,7 @@ body::before {
 }
 
 .badge-primary {
-    background: var(--gradient-primary);
+    background: var(--gradient-dark-gray);
 }
 
 .badge-success {
@@ -615,10 +605,38 @@ body::before {
 }
 
 /* ========================================
-   FOOTER MODERNE
+   PROGRESS BAR
+   ======================================== */
+.progress {
+    height: 12px;
+    border-radius: 10px;
+    background: #e2e8f0;
+    overflow: hidden;
+}
+
+.progress-bar {
+    background: var(--gradient-dark-gray);
+    transition: width 1s ease;
+    animation: pulse 2s ease-in-out infinite;
+}
+
+.progress-bar.bg-info {
+    background: var(--gradient-info);
+}
+
+.progress-bar.bg-warning {
+    background: var(--gradient-warning);
+}
+
+.progress-bar.bg-success {
+    background: var(--gradient-success);
+}
+
+/* ========================================
+   FOOTER
    ======================================== */
 footer {
-    background: rgba(255, 255, 255, 0.95);
+    background: rgba(255, 255, 255, 0.98);
     backdrop-filter: blur(10px);
     margin-top: 80px;
     padding: 2rem 0;
@@ -630,39 +648,25 @@ footer {
 footer p {
     margin: 0;
     font-weight: 600;
-    background: var(--gradient-primary);
+    background: var(--gradient-dark-gray);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
 }
 
 /* ========================================
-   PROGRESS BAR
+   ANIMATIONS D'APPARITION
    ======================================== */
-.progress {
-    height: 12px;
-    border-radius: 10px;
-    background: #e2e8f0;
-    overflow: hidden;
+.animate-item {
+    animation: fadeIn 0.6s ease-out backwards;
 }
 
-.progress-bar {
-    background: var(--gradient-primary);
-    transition: width 1s ease;
-    animation: pulse 2s ease-in-out infinite;
-}
-
-/* ========================================
-   LOADING SPINNER
-   ======================================== */
-.spinner {
-    width: 50px;
-    height: 50px;
-    border: 5px solid #e2e8f0;
-    border-top-color: var(--primary-color);
-    border-radius: 50%;
-    animation: rotate 1s linear infinite;
-}
+.animate-item:nth-child(1) { animation-delay: 0.1s; }
+.animate-item:nth-child(2) { animation-delay: 0.2s; }
+.animate-item:nth-child(3) { animation-delay: 0.3s; }
+.animate-item:nth-child(4) { animation-delay: 0.4s; }
+.animate-item:nth-child(5) { animation-delay: 0.5s; }
+.animate-item:nth-child(6) { animation-delay: 0.6s; }
 
 /* ========================================
    RESPONSIVE
@@ -689,17 +693,3 @@ footer p {
         font-size: 0.85rem;
     }
 }
-
-/* ========================================
-   ANIMATIONS D'APPARITION SÉQUENTIELLES
-   ======================================== */
-.animate-item {
-    animation: fadeIn 0.6s ease-out backwards;
-}
-
-.animate-item:nth-child(1) { animation-delay: 0.1s; }
-.animate-item:nth-child(2) { animation-delay: 0.2s; }
-.animate-item:nth-child(3) { animation-delay: 0.3s; }
-.animate-item:nth-child(4) { animation-delay: 0.4s; }
-.animate-item:nth-child(5) { animation-delay: 0.5s; }
-.animate-item:nth-child(6) { animation-delay: 0.6s; }
